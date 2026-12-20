@@ -1,15 +1,20 @@
-##sysmon
+## sysmon
 
-sysmon is a fast, lightweight, non-blocking Linux terminal system and network monitor written in Go using zero external dependencies. It reads live kernel metrics directly from /proc and /sys and renders a full-screen, color-coded interactive dashboard in your terminal.
+sysmon is a fast, lightweight, non-blocking Linux terminal system and network monitor written in Go using zero external dependencies. 
+It reads live kernel metrics directly from /proc and /sys and renders a full-screen, color-coded interactive dashboard in your terminal.
 
-#Features
+# Features
 
-• Live System Vitals: Real-time CPU usage %, RAM usage, system uptime, 1/5/15-minute load averages, peak hardware temperature (hwmon / thermal_zone), network throughput (RX/TX KB/s), and disk I/O (Read/Write MB/s).
+• Live System Vitals: Real-time CPU usage %, RAM usage, system uptime, 1/5/15-minute load averages, 
+peak hardware temperature (hwmon / thermal_zone), network throughput (RX/TX KB/s), and disk I/O (Read/Write MB/s).
 
 • Socket & Network Inspection:
 
-	• View all open listening TCP, TCP6, UDP, and UDP6 ports with local IP bindings, active connection counts, kernel buffer queues, and owning Process Name (PID).
-	• Toggle to view active outbound/established connections (e.g., web browsers and background services) with remote IP addresses and ports.
+	• View all open listening TCP, TCP6, UDP, and UDP6 ports with local IP bindings, active connection counts,
+	kernel buffer queues, and owning Process Name (PID).
+	
+	• Toggle to view active outbound/established connections
+	(e.g., web browsers and background services) with remote IP addresses and ports.
 
 • Process Monitor: Lists all running processes sorted by live CPU% and RAM usage with full pagination.
 
@@ -21,11 +26,15 @@ sysmon is a fast, lightweight, non-blocking Linux terminal system and network mo
 
 • Interactive Full-Screen Terminal UI:
 
-	• Dynamically scales to fit your terminal window size using TIOCGWINSZ and restores your shell history cleanly on exit.
-	• Color-coded warning (yellow) and critical (red) thresholds for CPU, RAM, Load Average, Hardware Temps, Disk capacity, and failed services.
+	• Dynamically scales to fit your terminal window size using TIOCGWINSZ 
+	and restores your shell history cleanly on exit.
+	
+	• Color-coded warning (yellow) and critical (red) thresholds for CPU, RAM, 
+	Load Average, Hardware Temps, Disk capacity, and failed services.
+	
 	• Live case-insensitive filtering (filter <text>) across every view.
 
-#Project Structure
+# Project Structure
 
 ```text
 sysmon/
@@ -42,23 +51,26 @@ sysmon/
 └── ui/                    # Terminal rendering and ANSI cursor control
     └── terminal.go        # Full-screen layout, color thresholds, pagination, and filtering
 ```
-#Prerequisites
+# Prerequisites
 
 • Linux OS
 • Go 1.20 or newer
 
 
-#Running
+# Running
 
-Run with sudo so sysmon can inspect /proc/[pid]/fd across all system users and resolve root-owned process names for open ports:
+Run with sudo so sysmon can inspect /proc/[pid]/fd across all system users 
+and resolve root-owned process names for open ports:
 
-To run without sudo while still resolving system process names on open ports, grant read-only capabilities to the binary:
+To run without sudo while still resolving system process names on open ports, 
+grant read-only capabilities to the binary:
 
-#Interactive Commands
+# Interactive Commands
 
 Type any command at the bottom >  prompt and press Enter:
 
 Command	Alias	Description
+```text
 1	—	Force an immediate refresh of all metrics and systemd services
 4	—	Toggle between Open Listening Sockets and Active Outbound Connections
 5	—	View all Running Processes (sorted by CPU% and RAM usage)
@@ -73,7 +85,8 @@ help	?	Display the built-in command reference screen
 about	—	Display application and license information
 quit	—	Exit cleanly and restore the terminal screen
 
+```
 
-#License
+# License
 
 Copyright TSmith www.mrsmith.nz (c) 2026. Released under the MIT License — free to use, modify, and distribute.
