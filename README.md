@@ -1,4 +1,6 @@
+
 # WatchTower
+<img width="1009" height="836" alt="Screenshot_2026-12-21_16-46-52" src="https://github.com/user-attachments/assets/dc18fd04-e18d-45c1-aa82-3fb735b67eb9" />
 
 **Watch what happens, not just how they got in.**
 
